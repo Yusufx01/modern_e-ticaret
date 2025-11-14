@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ModernShop - E-Ticaret</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="loader-wrapper">
+        <div class="loader"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo" onclick="window.location='index.html'">
+                <i class="fas fa-shopping-bag"></i>
+                <h1>ModernShop</h1>
+            </div>
+            <div class="nav-search">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Ürün ara..." id="search-input">
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="active"><i class="fas fa-home"></i> Ana Sayfa</a>
+                <a href="orders.html"><i class="fas fa-box"></i> Siparişlerim</a>
+                <a href="profile.html"><i class="fas fa-user"></i> Profil</a>
+            </div>
+            <div class="nav-actions">
+                <button class="icon-btn cart-btn" onclick="window.location='cart.html'">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-count" class="badge">0</span>
+                </button>
+                <button class="icon-btn theme-btn" onclick="toggleTheme()">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="icon-btn user-btn" id="userMenuBtn" onclick="showUserMenu()">
+                    <i class="fas fa-user-circle"></i>
+                </button>
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        <div class="user-dropdown" id="userDropdown">
+            <div class="user-info" id="userInfoSection">
+                <i class="fas fa-user-circle"></i>
+                <span id="username-display">Misafir</span>
+            </div>
+            <div id="loggedInMenu" style="display: none;">
+                <a href="profile.html"><i class="fas fa-user"></i> Profilim</a>
+                <a href="orders.html"><i class="fas fa-box"></i> Siparişlerim</a>
+                <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Çıkış Yap</a>
+            </div>
+            <div id="loggedOutMenu">
+                <a href="login.html"><i class="fas fa-sign-in-alt"></i> Giriş Yap</a>
+                <a href="register.html"><i class="fas fa-user-plus"></i> Kayıt Ol</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html"><i class="fas fa-home"></i> Ana Sayfa</a>
+        <a href="orders.html"><i class="fas fa-box"></i> Siparişlerim</a>
+        <a href="profile.html"><i class="fas fa-user"></i> Profil</a>
+    </div>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h2 class="hero-title">En Yeni Teknoloji Ürünleri</h2>
+                <p class="hero-subtitle">Binlerce ürün arasından seçiminizi yapın</p>
+                <button class="hero-btn" onclick="document.querySelector('.products').scrollIntoView({behavior: 'smooth'})">
+                    Alışverişe Başla <i class="fas fa-arrow-down"></i>
+                </button>
+            </div>
+            <div class="hero-animation">
+                <div class="floating-card"><i class="fas fa-mobile-alt"></i></div>
+                <div class="floating-card"><i class="fas fa-laptop"></i></div>
+                <div class="floating-card"><i class="fas fa-headphones"></i></div>
+            </div>
+        </section>
+
+        <section class="stats">
+            <div class="stat-item">
+                <i class="fas fa-box"></i>
+                <h3>1000+</h3>
+                <p>Ürün</p>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-users"></i>
+                <h3>50K+</h3>
+                <p>Mutlu Müşteri</p>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-star"></i>
+                <h3>4.9</h3>
+                <p>Puan</p>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-truck"></i>
+                <h3>24 Saat</h3>
+                <p>Teslimat</p>
+            </div>
+        </section>
+
+        <section class="filters-section">
+            <h3>Kategoriler</h3>
+            <div class="filters">
+                <button class="filter-btn active" data-category="all">
+                    <i class="fas fa-th"></i> Tümü
+                </button>
+                <button class="filter-btn" data-category="phones">
+                    <i class="fas fa-mobile-alt"></i> Telefonlar
+                </button>
+                <button class="filter-btn" data-category="laptops">
+                    <i class="fas fa-laptop"></i> Laptoplar
+                </button>
+                <button class="filter-btn" data-category="tablets">
+                    <i class="fas fa-tablet-alt"></i> Tabletler
+                </button>
+                <button class="filter-btn" data-category="accessories">
+                    <i class="fas fa-headphones"></i> Aksesuarlar
+                </button>
+            </div>
+            <div class="sort-options">
+                <label><i class="fas fa-sort"></i> Sıralama:</label>
+                <select id="sort-select" onchange="sortProducts(this.value)">
+                    <option value="default">Varsayılan</option>
+                    <option value="price-low">Fiyat: Düşükten Yükseğe</option>
+                    <option value="price-high">Fiyat: Yüksekten Düşüğe</option>
+                    <option value="name">İsme Göre</option>
+                </select>
+            </div>
+        </section>
+
+        <section id="product-list" class="products"></section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-shopping-bag"></i> ModernShop</h3>
+                <p>En yeni teknoloji ürünleri uygun fiyatlarla.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Hızlı Bağlantılar</h4>
+                <a href="#"><i class="fas fa-chevron-right"></i> Hakkımızda</a>
+                <a href="#"><i class="fas fa-chevron-right"></i> Gizlilik Politikası</a>
+                <a href="#"><i class="fas fa-chevron-right"></i> İade Koşulları</a>
+            </div>
+            <div class="footer-section">
+                <h4>İletişim</h4>
+                <p><i class="fas fa-envelope"></i> info@modernshop.com</p>
+                <p><i class="fas fa-phone"></i> 0850 123 4567</p>
+                <p><i class="fas fa-map-marker-alt"></i> İstanbul, Türkiye</p>
+            </div>
+            <div class="footer-section">
+                <h4>Newsletter</h4>
+                <p>Kampanyalardan haberdar olun!</p>
+                <div class="newsletter">
+                    <input type="email" placeholder="E-posta">
+                    <button><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 ModernShop. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <button class="scroll-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

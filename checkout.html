@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ödeme - ModernShop</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo" onclick="window.location='index.html'">
+                <i class="fas fa-shopping-bag"></i>
+                <h1>ModernShop</h1>
+            </div>
+        </div>
+    </nav>
+
+    <main class="checkout-main">
+        <div class="checkout-container">
+            <h1><i class="fas fa-credit-card"></i> Ödeme</h1>
+            <div class="checkout-content">
+                <div class="checkout-form">
+                    <form onsubmit="event.preventDefault(); completeOrder();">
+                        <div class="form-section">
+                            <h3><i class="fas fa-map-marker-alt"></i> Teslimat Adresi</h3>
+                            <div class="input-group">
+                                <label>Ad Soyad</label>
+                                <input type="text" id="fullname" required>
+                            </div>
+                            <div class="input-group">
+                                <label>Telefon</label>
+                                <input type="tel" id="phone" required>
+                            </div>
+                            <div class="input-group">
+                                <label>Adres</label>
+                                <textarea id="address" rows="3" required></textarea>
+                            </div>
+                            <div class="input-row">
+                                <div class="input-group">
+                                    <label>Şehir</label>
+                                    <input type="text" id="city" required>
+                                </div>
+                                <div class="input-group">
+                                    <label>Posta Kodu</label>
+                                    <input type="text" id="zipcode" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3><i class="fas fa-credit-card"></i> Ödeme Bilgileri</h3>
+                            <div class="input-group">
+                                <label>Kart Numarası</label>
+                                <input type="text" id="cardnumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                            </div>
+                            <div class="input-row">
+                                <div class="input-group">
+                                    <label>Son Kullanma Tarihi</label>
+                                    <input type="text" id="expiry" placeholder="MM/YY" maxlength="5" required>
+                                </div>
+                                <div class="input-group">
+                                    <label>CVV</label>
+                                    <input type="text" id="cvv" placeholder="123" maxlength="3" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="complete-order-btn">
+                            <i class="fas fa-check-circle"></i> Siparişi Tamamla
+                        </button>
+                    </form>
+                </div>
+
+                <div class="order-summary-sidebar">
+                    <h3>Sipariş Özeti</h3>
+                    <div id="checkout-items"></div>
+                    <div class="summary-totals">
+                        <div class="summary-row">
+                            <span>Ara Toplam:</span>
+                            <span id="checkout-subtotal">0₺</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>KDV:</span>
+                            <span id="checkout-tax">0₺</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Toplam:</span>
+                            <span id="checkout-total">0₺</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="toast" id="toast"></div>
+    <script src="script.js"></script>
+</body>
+</html>

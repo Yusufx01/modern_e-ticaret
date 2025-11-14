@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profilim - ModernShop</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo" onclick="window.location='index.html'">
+                <i class="fas fa-shopping-bag"></i>
+                <h1>ModernShop</h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> Ana Sayfa</a>
+                <a href="orders.html"><i class="fas fa-box"></i> Siparişlerim</a>
+                <a href="profile.html" class="active"><i class="fas fa-user"></i> Profil</a>
+            </div>
+            <div class="nav-actions">
+                <button class="icon-btn theme-btn" onclick="toggleTheme()">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="profile-main">
+        <div class="profile-container">
+            <h1><i class="fas fa-user-circle"></i> Profilim</h1>
+            <div class="profile-content">
+                <div class="profile-card">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <h2 id="profile-username">Kullanıcı</h2>
+                    <p id="profile-email">email@example.com</p>
+                    <button class="edit-btn" onclick="editProfile()">
+                        <i class="fas fa-edit"></i> Profili Düzenle
+                    </button>
+                </div>
+
+                <div class="profile-info">
+                    <div class="info-section">
+                        <h3><i class="fas fa-shopping-bag"></i> Sipariş İstatistikleri</h3>
+                        <div class="info-stats">
+                            <div class="stat">
+                                <i class="fas fa-box"></i>
+                                <div>
+                                    <h4 id="user-total-orders">0</h4>
+                                    <p>Toplam Sipariş</p>
+                                </div>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-lira-sign"></i>
+                                <div>
+                                    <h4 id="user-total-spent">0₺</h4>
+                                    <p>Toplam Harcama</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <h3><i class="fas fa-history"></i> Son Siparişler</h3>
+                        <div id="recent-orders"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="toast" id="toast"></div>
+    <script src="script.js"></script>
+</body>
+</html>

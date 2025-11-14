@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sepetim - ModernShop</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        const user = localStorage.getItem("loggedUser");
+        if (!user || user === "admin") {
+            window.location = "login.html";
+        }
+    </script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo" onclick="window.location='index.html'">
+                <i class="fas fa-shopping-bag"></i>
+                <h1>ModernShop</h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> Ana Sayfa</a>
+                <a href="orders.html"><i class="fas fa-box"></i> Siparişlerim</a>
+            </div>
+            <div class="nav-actions">
+                <button class="icon-btn theme-btn" onclick="toggleTheme()">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="cart-main">
+        <div class="cart-container">
+            <h1><i class="fas fa-shopping-cart"></i> Sepetim</h1>
+            <div class="cart-content">
+                <div class="cart-items" id="cart-items"></div>
+                <div class="cart-summary">
+                    <h3>Sipariş Özeti</h3>
+                    <div class="summary-row">
+                        <span>Ara Toplam:</span>
+                        <span id="subtotal">0₺</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>KDV (%20):</span>
+                        <span id="tax">0₺</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Kargo:</span>
+                        <span id="shipping">Ücretsiz</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Toplam:</span>
+                        <span id="total">0₺</span>
+                    </div>
+                    <button class="checkout-btn" onclick="window.location='checkout.html'">
+                        <i class="fas fa-credit-card"></i> Ödemeye Geç
+                    </button>
+                    <button class="continue-shopping" onclick="window.location='index.html'">
+                        <i class="fas fa-arrow-left"></i> Alışverişe Devam
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="toast" id="toast"></div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Girişi - ModernShop</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-card admin-card">
+            <div class="auth-header">
+                <i class="fas fa-user-shield"></i>
+                <h1>Admin Paneli</h1>
+            </div>
+            <h2>Yönetici Girişi</h2>
+            <p class="auth-subtitle">Admin bilgilerinizi girin</p>
+            <form onsubmit="event.preventDefault(); adminLogin();">
+                <div class="input-group">
+                    <i class="fas fa-user-shield"></i>
+                    <input type="text" id="adminUser" placeholder="Admin kullanıcı adı" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-key"></i>
+                    <input type="password" id="adminPass" placeholder="Admin şifresi" required>
+                </div>
+                <button type="submit" class="auth-btn admin-btn">
+                    <i class="fas fa-sign-in-alt"></i> Admin Girişi
+                </button>
+            </form>
+            <div class="auth-links">
+                <p><a href="login.html"><i class="fas fa-arrow-left"></i> Kullanıcı Girişine Dön</a></p>
+            </div>
+            <div class="admin-info">
+                <i class="fas fa-info-circle"></i>
+                <p><strong>Demo Admin:</strong> admin / admin123</p>
+            </div>
+        </div>
+    </div>
+    <button class="theme-btn floating-theme-btn" onclick="toggleTheme()">
+        <i class="fas fa-moon"></i>
+    </button>
+    <div class="toast" id="toast"></div>
+    <script src="script.js"></script>
+</body>
+</html>

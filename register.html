@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kayıt Ol - ModernShop</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <i class="fas fa-shopping-bag"></i>
+                <h1>ModernShop</h1>
+            </div>
+            <h2>Hesap Oluştur</h2>
+            <p class="auth-subtitle">Yeni hesap oluşturun</p>
+            <form onsubmit="event.preventDefault(); register();">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="registerUser" placeholder="Kullanıcı adı" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="registerEmail" placeholder="E-posta" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="registerPass" placeholder="Şifre" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="registerPassConfirm" placeholder="Şifre Tekrar" required>
+                </div>
+                <button type="submit" class="auth-btn">
+                    <i class="fas fa-user-plus"></i> Kayıt Ol
+                </button>
+            </form>
+            <div class="auth-links">
+                <p>Zaten hesabınız var mı? <a href="login.html">Giriş Yap</a></p>
+            </div>
+        </div>
+    </div>
+    <button class="theme-btn floating-theme-btn" onclick="toggleTheme()">
+        <i class="fas fa-moon"></i>
+    </button>
+    <div class="toast" id="toast"></div>
+    <script src="script.js"></script>
+</body>
+</html>
